@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El impostor bilingüe</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#8f4a55"><meta name="apple-mobile-web-app-capable" content="yes"><style>@font-face{font-family:'Lilita One';font-weight:400;font-display:swap;src:url(lilita.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(nunito-600.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(nunito-800.woff2) format('woff2')}</style>
+<style>
+:root{color-scheme:dark;--red:#764049;--fold:#7a3a45;--deep:#2f191e;--ink:#f3eadd;--de:#dcbfae;--gold:#d8b777}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:600 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;background:var(--deep) repeating-linear-gradient(90deg,#552b33 0 14px,#5e323a 28px 40px,#552b33 54px);-webkit-tap-highlight-color:transparent}
+h1,h2,.name,.word{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;overflow-wrap:anywhere}
+.es,.de{display:block}[data-l=es] .de,[data-l=de] .es{display:none}.de{color:var(--de)}
+button{font:800 17px/1.2 Nunito,system-ui,sans-serif;color:inherit;border:0;border-radius:14px;min-height:48px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.val{display:block;width:100%;height:46px}
+.bar{max-width:560px;margin:0 auto;padding:6px 16px 0;display:flex;justify-content:space-between;gap:8px}
+.bar button{background:var(--deep);padding:6px 14px;font-size:14px;min-height:44px}
+main{max-width:560px;margin:0 auto;padding:12px 16px 40px}
+.panel{background:var(--deep);border-radius:20px;padding:18px 16px;margin-top:14px}
+.big{display:block;width:100%;background:var(--gold);color:#2f191e;padding:12px 16px;margin-top:14px;box-shadow:0 5px 0 #9c7f49}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #9c7f49}
+.big .de{color:#5f342b}
+.alt{background:var(--deep);color:var(--ink);box-shadow:0 5px 0 #1d0e12}.alt .de{color:var(--de)}
+.c{text-align:center}
+h1{font-size:clamp(34px,10vw,48px)}h2{font-size:25px}
+.troupe{display:flex;justify-content:center;align-items:end;margin:4px 0 0}
+.troupe svg{width:19%;margin-inline:-1%}.troupe svg:nth-child(3){width:28%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;background:var(--red);font-size:24px}
+.step output{font:400 32px "Lilita One",Impact,sans-serif;width:44px;text-align:center}
+.nm{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:10px;margin-top:8px}
+.nm input{font:800 17px Nunito,system-ui,sans-serif;height:48px;width:100%;border:0;border-radius:12px;padding:0 14px;background:var(--ink);color:#2f191e}
+.nm input::placeholder{color:#84706a}
+.nm input.bad{box-shadow:0 0 0 3px var(--gold)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.chips button{background:#4c2a32;padding:8px 10px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#2f191e}.chips [aria-pressed=true] .de{color:#7a3a45}
+.sw{width:62px;flex:none;height:44px;min-height:44px;border-radius:22px;background:#4c2a32;position:relative}
+.sw::after{content:"";position:absolute;top:6px;left:6px;width:32px;height:32px;border-radius:50%;background:var(--ink);transition:left .2s}
+.sw[aria-checked=true]{background:var(--gold)}.sw[aria-checked=true]::after{left:24px;background:#2f191e}
+.row[hidden]{display:none}.ex{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.err{color:var(--gold);margin:12px 0 0;text-align:center}
+.who svg{width:96px;display:block;margin:6px auto 0}.name{font-size:clamp(36px,11vw,54px)}
+/* stage */
+.stage{position:relative;display:block;width:100%;height:300px;border-radius:20px;overflow:hidden;margin-top:14px;padding:0;background:radial-gradient(ellipse 75% 60% at 50% 52%,#f3e8d3 0 60%,#d6c3a0 61% 100%);color:#2f191e;box-shadow:0 0 0 5px var(--gold)}
+.in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px 12%;text-align:center}
+.in .de{color:#7a3a45}.word{font-size:clamp(28px,8.5vw,42px)}.in small{font:600 15px/1.35 Nunito,system-ui,sans-serif;margin-top:12px}
+.cur{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#80444e 0 10px,#8c4f59 18px 26px,#80444e 36px);transition:transform .7s cubic-bezier(.6,0,.3,1)}
+.cur.a{left:0;border-right:4px solid #7a3a45}.cur.b{right:0;border-left:4px solid #7a3a45}
+.open .cur.a{transform:translateX(-86%)}.open .cur.b{transform:translateX(86%)}
+.tap{position:absolute;inset:0;display:grid;place-content:center;color:var(--ink);font-size:20px;text-align:center;pointer-events:none}
+.tap span{background:var(--deep);padding:4px 16px}.tap .es{border-radius:14px 14px 0 0;padding-top:12px}.tap .de{border-radius:0 0 14px 14px;padding-bottom:12px}
+.open .tap{display:none}
+ol{list-style:none;margin:0;padding:0}
+ol button{width:100%;display:grid;grid-template-columns:34px 44px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:none;padding:5px 4px;font:400 23px/1.1 "Lilita One",Impact,sans-serif;border-radius:0;overflow-wrap:anywhere}
+ol li+li{border-top:2px solid #4c2a32}ol b{font-weight:400;color:var(--gold);text-align:center}
+.first{background:var(--gold);color:#2f191e;border-radius:14px;padding:12px;margin-top:14px}.first .de{color:#5f342b}
+.vote{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:14px}
+.vote button{background:var(--deep);padding:8px 6px 10px;overflow-wrap:anywhere}.vote svg{width:66px;display:block;margin:0 auto 4px}
+.vote [aria-pressed=true]{background:var(--gold);color:#2f191e}
+.show .stage{height:400px}.show .in svg{width:130px}
+.shake svg{animation:sh .16s linear infinite}@keyframes sh{0%,100%{transform:translateX(-3px) rotate(-2deg)}50%{transform:translateX(3px) rotate(2deg)}}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4)}}
+.line{min-height:112px;display:grid;place-content:center;text-align:center;font:400 25px/1.2 "Lilita One",Impact,sans-serif}
+.cast{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.cast div{width:90px;text-align:center;overflow-wrap:anywhere}.cast svg{width:72px}
+[data-l=de] .de{color:inherit}
+.lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--deep);border-radius:16px;padding:4px;margin-top:14px}
+.lang button{background:none;font-size:15px;padding:6px 4px;border-radius:12px}.lang [aria-pressed=true]{background:var(--ink);color:#2f191e}
+.sec{display:block;width:100%;margin-top:10px;background:none;border:2px solid var(--gold);padding:8px 12px}
+.fld{display:block;margin-top:12px}.fld input{display:block;width:100%;height:50px;margin-top:4px;border:0;border-radius:12px;padding:0 14px;background:var(--ink);color:#2f191e;font:800 17px Nunito,system-ui,sans-serif}
+.mine li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;overflow-wrap:anywhere}
+.mine li button{display:block;width:auto;background:#4c2a32;font:800 14px Nunito,system-ui,sans-serif;padding:6px 12px;border-radius:12px}
+.mine li button .es,.mine li button .de{font-size:14px}[data-l] .mine li div span{display:block}
+</style>
+<svg class="val" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#d8b777" d="M0 0H400V26q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0z"/><path fill="#8f4a55" d="M0 0H400V20q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0q-25 24-50 0z"/></svg>
+<div class="bar"><button id="quit" hidden></button><span></span><button id="snd"></button></div>
+<main id="app" aria-live="polite"></main>
+<script>
+{
+// [español, Deutsch]
+const CATS={
+comida:["Comida","Essen",`Tortilla de patatas|Kartoffelomelett;Queso|Käse;Pan|Brot;Salchicha|Wurst;Helado|Eis;Chocolate|Schokolade;Sopa|Suppe;Ensalada|Salat;Huevo frito|Spiegelei;Patatas fritas|Pommes;Pizza|Pizza;Miel|Honig;Ajo|Knoblauch;Cebolla|Zwiebel;Fresa|Erdbeere;Piña|Ananas;Sandía|Wassermelone;Plátano|Banane;Café|Kaffee;Cerveza|Bier;Vino tinto|Rotwein;Arroz|Reis;Mantequilla|Butter;Palomitas|Popcorn`],
+animales:["Animales","Tiere",`Perro|Hund;Gato|Katze;Elefante|Elefant;Jirafa|Giraffe;Pingüino|Pinguin;Erizo|Igel;Ardilla|Eichhörnchen;Murciélago|Fledermaus;Tortuga|Schildkröte;Caracol|Schnecke;Abeja|Biene;Mariposa|Schmetterling;Tiburón|Hai;Ballena|Wal;Pulpo|Krake;Vaca|Kuh;Cerdo|Schwein;Gallina|Huhn;Caballo|Pferd;Búho|Eule;Lobo|Wolf;Zorro|Fuchs;Cocodrilo|Krokodil;Canguro|Känguru`],
+objetos:["Objetos","Gegenstände",`Paraguas|Regenschirm;Cepillo de dientes|Zahnbürste;Nevera|Kühlschrank;Lavadora|Waschmaschine;Espejo|Spiegel;Almohada|Kissen;Tijeras|Schere;Reloj|Uhr;Llave|Schlüssel;Gafas de sol|Sonnenbrille;Mochila|Rucksack;Vela|Kerze;Martillo|Hammer;Escalera de mano|Leiter;Aspiradora|Staubsauger;Mando a distancia|Fernbedienung;Auriculares|Kopfhörer;Maleta|Koffer;Papel higiénico|Toilettenpapier;Sacacorchos|Korkenzieher;Sartén|Pfanne;Manta|Decke;Despertador|Wecker;Guitarra|Gitarre`],
+lugares:["Lugares","Orte",`Playa|Strand;Aeropuerto|Flughafen;Hospital|Krankenhaus;Escuela|Schule;Supermercado|Supermarkt;Biblioteca|Bibliothek;Cine|Kino;Iglesia|Kirche;Castillo|Schloss;Zoológico|Zoo;Gimnasio|Fitnessstudio;Piscina|Schwimmbad;Panadería|Bäckerei;Farmacia|Apotheke;Cementerio|Friedhof;Estación de tren|Bahnhof;Granja|Bauernhof;Sauna|Sauna;Ascensor|Aufzug;Gasolinera|Tankstelle;Desierto|Wüste;Isla|Insel;Volcán|Vulkan;Museo|Museum`],
+profesiones:["Profesiones","Berufe",`Bombero|Feuerwehrmann;Cocinero|Koch;Dentista|Zahnarzt;Peluquero|Friseur;Policía|Polizist;Profesor|Lehrer;Médico|Arzt;Piloto|Pilot;Astronauta|Astronaut;Payaso|Clown;Mago|Zauberer;Jardinero|Gärtner;Cartero|Briefträger;Juez|Richter;Detective|Detektiv;Camarero|Kellner;Panadero|Bäcker;Pescador|Fischer;Fontanero|Klempner;Fotógrafo|Fotograf`],
+ocio:["Deporte y ocio","Sport und Freizeit",`Fútbol|Fußball;Tenis|Tennis;Esquí|Skifahren;Ajedrez|Schach;Ciclismo|Radfahren;Senderismo|Wandern;Camping|Camping;Karaoke|Karaoke;Yoga|Yoga;Boxeo|Boxen;Natación|Schwimmen;Pesca|Angeln;Bolos|Bowling;Surf|Surfen;Escalada|Klettern;Concierto|Konzert;Boda|Hochzeit;Cumpleaños|Geburtstag;Barbacoa|Grillen;Siesta|Mittagsschlaf`],
+navidad:["Navidad e invierno","Weihnachten und Winter",`Árbol de Navidad|Weihnachtsbaum;Papá Noel|Weihnachtsmann;Reyes Magos|Heilige Drei Könige;Muñeco de nieve|Schneemann;Regalo|Geschenk;Trineo|Schlitten;Reno|Rentier;Villancico|Weihnachtslied;Vino caliente|Glühwein;Mercado navideño|Weihnachtsmarkt;Galletas|Plätzchen;Calendario de Adviento|Adventskalender;Belén|Weihnachtskrippe;Nochevieja|Silvester;Fuegos artificiales|Feuerwerk;Bufanda|Schal;Guantes|Handschuhe;Chimenea|Kamin;Copo de nieve|Schneeflocke;Turrón|Turrón`]};
+// palabras parecidas para el modo secreto (por categoría)
+const NEAR=`Tortilla de patatas,Huevo frito;Queso,Mantequilla;Pan,Arroz;Salchicha,Pizza;Helado,Chocolate;Sopa,Ensalada;Patatas fritas,Palomitas;Miel,Chocolate;Ajo,Cebolla;Fresa,Sandía;Piña,Plátano;Café,Cerveza;Cerveza,Vino tinto
+Perro,Gato;Perro,Lobo;Lobo,Zorro;Elefante,Jirafa;Pingüino,Gallina;Erizo,Ardilla;Murciélago,Búho;Tortuga,Caracol;Abeja,Mariposa;Tiburón,Ballena;Pulpo,Tiburón;Vaca,Cerdo;Vaca,Caballo;Cocodrilo,Tiburón;Canguro,Jirafa
+Paraguas,Gafas de sol;Cepillo de dientes,Papel higiénico;Nevera,Lavadora;Lavadora,Aspiradora;Espejo,Gafas de sol;Almohada,Manta;Tijeras,Sacacorchos;Reloj,Despertador;Llave,Mando a distancia;Mochila,Maleta;Vela,Espejo;Martillo,Escalera de mano;Auriculares,Guitarra;Sartén,Sacacorchos
+Playa,Piscina;Playa,Isla;Aeropuerto,Estación de tren;Hospital,Farmacia;Escuela,Biblioteca;Supermercado,Panadería;Cine,Museo;Iglesia,Cementerio;Iglesia,Castillo;Zoológico,Granja;Gimnasio,Piscina;Sauna,Piscina;Ascensor,Estación de tren;Gasolinera,Supermercado;Desierto,Volcán;Isla,Volcán
+Bombero,Policía;Cocinero,Camarero;Cocinero,Panadero;Dentista,Médico;Peluquero,Dentista;Profesor,Juez;Piloto,Astronauta;Payaso,Mago;Jardinero,Pescador;Cartero,Policía;Detective,Policía;Fontanero,Jardinero;Fotógrafo,Detective
+Fútbol,Tenis;Esquí,Surf;Ajedrez,Bolos;Ciclismo,Senderismo;Senderismo,Escalada;Camping,Barbacoa;Karaoke,Concierto;Yoga,Siesta;Boxeo,Tenis;Natación,Surf;Pesca,Camping;Boda,Cumpleaños
+Árbol de Navidad,Belén;Papá Noel,Reyes Magos;Muñeco de nieve,Copo de nieve;Regalo,Calendario de Adviento;Trineo,Reno;Villancico,Belén;Vino caliente,Chimenea;Vino caliente,Mercado navideño;Galletas,Turrón;Nochevieja,Fuegos artificiales;Bufanda,Guantes`.split('\n').map(l=>l.split(';').map(p=>p.split(',')));
+const twin=w=>{if(w[2]=='mias'){const m=S.mine.filter(x=>x[0]!=w[0]&&x[1]!=w[1]),o=m.length?m:Object.keys(CATS).flatMap(words).filter(x=>x[0]!=w[0]);return o[rnd(o.length)]}const i=Object.keys(CATS).indexOf(w[2]),all=CATS[w[2]][2].split(';').map(x=>x.split('|')),near=NEAR[i].filter(p=>p.includes(w[0])).map(p=>p[p[0]==w[0]?1:0]);const c=all.filter(x=>near.includes(x[0])),o=c.length?c:all.filter(x=>x[0]!=w[0]);return o[rnd(o.length)]};
+const app=document.getElementById('app'),quit=document.getElementById('quit'),snd=document.getElementById('snd');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const t=(es,de)=>`<span class="es" lang="es">${es}</span><span class="de" lang="de">${de}</span>`;
+const p2=(es,de)=>S.lang=='es'?es:S.lang=='de'?de:es==de?es:es+' / '+de;
+const W=w=>t(esc(w[0]),esc(w[1]));
+const MINE=['Mis palabras','Meine Wörter'],cat=k=>k=='mias'?MINE:CATS[k];
+const words=k=>k=='mias'?S.mine:CATS[k][2].split(';').map(x=>x.split('|'));
+const rnd=n=>{const a=new Uint32Array(1),m=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const COL=['#7399b5','#cf9a6c','#80a688','#c792a6','#9487b0','#d0b872','#6f9f9b','#b97b6e'];
+const HAT=['<path d="M34 34V8h32v26z" fill="#3a3038"/><path d="M34 26h32v7H34z" fill="#f3eadd"/><path d="M22 32h56v7H22z" fill="#3a3038"/>',
+'<path d="M50 2 74 38H26z" fill="#f3eadd"/><path d="M41 16h18l7 10H34z" fill="#8f4a55"/><circle cx="50" cy="5" r="6" fill="#8f4a55"/>',
+'<path d="M24 38c0-34 52-34 52 0z" fill="#3a3038"/><path d="M50 32h44v6H50z" fill="#3a3038"/>',
+'<path d="M26 38 22 10l15 13L50 5l13 18 15-13-4 28z" fill="#d8b777"/><path d="M26 32h48v6H26z" fill="#a98a50"/>',
+'<path d="M22 38c-4-40 60-40 56 0z" fill="#f3eadd"/><path d="M20 32h60v8H20z" fill="#c9b5a4"/><circle cx="50" cy="7" r="7" fill="#c9b5a4"/>'];
+const face=(i,mask,sad)=>`<svg viewBox="0 0 100 112" aria-hidden="true"><path d="M8 112c2-30 82-30 84 0z" fill="${COL[(i*3+2)%8]}"/><circle cx="50" cy="60" r="34" fill="${COL[i%8]}"/><path d="M68 31a34 34 0 0 1-28 61.500 34 34 0 0 0 28-61.500z" fill="#000" opacity=".14"/>${HAT[(i+(i>>3))%5]}${mask?'<path d="M17 52q33-9 66 0q0 20-15 20-12 0-18-10-6 10-18 10-15 0-15-20z" fill="#2b2229"/>':''}<ellipse cx="37" cy="59" rx="6.500" ry="7.500" fill="#fff"/><ellipse cx="63" cy="59" rx="6.500" ry="7.500" fill="#fff"/><circle cx="${mask?40:38}" cy="60" r="3.500" fill="#2b2229"/><circle cx="${mask?66:64}" cy="60" r="3.500" fill="#2b2229"/><path d="${sad?'M39 83q11-11 22 0':mask?'M38 78q16 9 24-3':'M38 76q12 11 24 0'}" fill="none" stroke="#2b2229" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+const KEY='impostor-es-de';
+let S={v:'setup',n:5,names:[],imp:1,hint:true,blind:false,cats:Object.keys(CATS),used:[],sound:true,lang:'both',mine:[],edit:null,draft:['','']};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.names))S={...S,...o}}catch{}
+if(!Array.isArray(S.mine))S.mine=[];S.cats=S.cats.filter(c=>c=='mias'?S.mine.length:CATS[c]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({n:S.n,names:S.names,imp:S.imp,hint:S.hint,blind:S.blind,cats:S.cats,used:S.used,sound:S.sound,lang:S.lang,mine:S.mine}))}catch{}};
+const maxImp=()=>Math.floor((S.n-1)/2);
+const nameOf=i=>(S.names[i]||'').trim()||'Nr. '+(i+1);
+let err='',timers=[],lock=0,sure=0;
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+
+// sonido
+let ac;
+const burst=(at,len,vol,freq)=>{const b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=b;f.type='lowpass';f.frequency.value=freq;g.gain.value=vol;s.connect(f).connect(g).connect(ac.destination);s.start(at)};
+const tone=(at,fr,len)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=fr;g.gain.setValueAtTime(.25,at);g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+len)};
+const audio=f=>{if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();f(ac.currentTime+.03)}catch{}};
+const roll=sec=>audio(T=>{for(let x=0;x<sec;x+=.055)burst(T+x,.09,.15+.5*x/sec,700)});
+const sting=good=>audio(T=>{burst(T,1.2,.5,7000);(good?[523,659,784,1047]:[392,370,349,262]).forEach((f,i)=>tone(T+i*(good?.13:.3),f,good?.6:.7))});
+
+const views={
+setup(){return `<div class="troupe">${[0,1,4,3,6].map((i,k)=>face(i,k==2)).join('')}</div>
+<h1 class="c">${t('El impostor','Der Impostor')}</h1>
+<div class="lang" role="group" aria-label="Idioma / Sprache">${[['es','Español'],['de','Deutsch'],['both','Español + Deutsch']].map(([k,n])=>`<button id="l-${k}" data-a="lang" data-x="${k}" aria-pressed="${S.lang==k}">${n}</button>`).join('')}</div>
+<section class="panel"><div class="row"><h2>${t('Jugadores','Spieler')}</h2><div class="step"><button id="n-" data-a="n" data-x="-1" aria-label="${p2('Menos jugadores','Weniger Spieler')}" ${S.n<=3?'disabled':''}>−</button><output>${S.n}</output><button id="n+" data-a="n" data-x="1" aria-label="${p2('Más jugadores','Mehr Spieler')}" ${S.n>=20?'disabled':''}>+</button></div></div>
+${Array.from({length:S.n},(_,i)=>`<label class="nm">${face(i)}<input id="p${i}" data-i="${i}" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="${p2('Nombre','Name')} ${i+1}" aria-label="${p2('Nombre','Name')} ${i+1}" value="${esc(S.names[i]||'')}"></label>`).join('')}</section>
+<section class="panel"><div class="row"><h2>${t('Impostores','Impostoren')}</h2><div class="step"><button id="i-" data-a="imp" data-x="-1" aria-label="${p2('Menos impostores','Weniger Impostoren')}" ${S.imp<=1?'disabled':''}>−</button><output>${S.imp}</output><button id="i+" data-a="imp" data-x="1" aria-label="${p2('Más impostores','Mehr Impostoren')}" ${S.imp>=maxImp()?'disabled':''}>+</button></div></div>
+<div class="row"><div id="bl">${t('El impostor no sabe que lo es','Der Impostor weiß es selbst nicht')}<small class="ex">${t('Recibe una palabra parecida, sin aviso.','Bekommt ohne Hinweis ein ähnliches Wort.')}</small></div><button id="blind" class="sw" role="switch" aria-checked="${S.blind}" aria-labelledby="bl" data-a="blind"></button></div>
+<div class="row" style="margin:0" ${S.blind?'hidden':''}><div id="hl">${t('El impostor ve la categoría','Der Impostor sieht die Kategorie')}</div><button id="hint" class="sw" role="switch" aria-checked="${S.hint}" aria-labelledby="hl" data-a="hint"></button></div></section>
+<section class="panel"><h2>${t('Palabras','Wörter')}</h2><div class="chips">${Object.entries(CATS).map(([k,c])=>`<button id="c-${k}" data-a="cat" data-x="${k}" aria-pressed="${S.cats.includes(k)}">${t(c[0],c[1])}</button>`).join('')}${S.mine.length?`<button id="c-mias" data-a="cat" data-x="mias" aria-pressed="${S.cats.includes('mias')}">${t(MINE[0]+' ('+S.mine.length+')',MINE[1]+' ('+S.mine.length+')')}</button>`:''}</div>
+<button class="sec" data-a="mine">${S.mine.length?t('Editar mis palabras','Meine Wörter bearbeiten'):t('Añadir mis propias palabras','Eigene Wörter hinzufügen')}</button></section>
+<div class="err" role="alert">${err}</div>
+<button class="big" data-a="start">${t('Repartir palabras','Wörter verteilen')}</button>`},
+
+mine(){const e=S.edit!=null;return `<h1 class="c">${t(MINE[0],MINE[1])}</h1>
+<form class="panel" id="mf"><div>${t('Escribe cada palabra en los dos idiomas.','Gib jedes Wort in beiden Sprachen ein.')}</div>
+<label class="fld">Español<input id="w0" data-d="0" lang="es" maxlength="30" autocomplete="off" enterkeyhint="next" value="${esc(S.draft[0])}"></label>
+<label class="fld">Deutsch<input id="w1" data-d="1" lang="de" maxlength="30" autocomplete="off" enterkeyhint="done" value="${esc(S.draft[1])}"></label>
+<div class="err" role="alert">${err}</div>
+<button class="big">${e?t('Guardar cambios','Änderungen speichern'):t('Añadir palabra','Wort hinzufügen')}</button></form>
+<section class="panel mine">${S.mine.length?`<ol>${S.mine.map((w,i)=>`<li><div><span class="es" lang="es">${esc(w[0])}</span><span class="de" lang="de">${esc(w[1])}</span></div><button data-a="edit" data-x="${i}">${t('Editar','Ändern')}</button><button data-a="del" data-x="${i}">${t('Borrar','Löschen')}</button></li>`).join('')}</ol>`:`<div class="c">${t('Todavía no hay palabras tuyas.','Noch keine eigenen Wörter.')}</div>`}</section>
+<button class="big alt" data-a="setup">${t('Volver','Zurück')}</button>`},
+
+deal(){const p=S.peek??S.order[S.k];return `<div class="c who">${S.peek==null?`<div>${S.k+1} / ${S.order.length}</div>`:''}<div>${t('Pásale el móvil a','Gib das Handy an')}</div>${face(p)}<div class="name">${esc(nameOf(p))}</div></div>
+<button class="stage" id="card" data-a="reveal"><span class="in" id="in"></span><span class="cur a"></span><span class="cur b"></span><span class="tap">${t('Toca para descubrir','Zum Aufdecken tippen')}</span></button>
+<button class="big" id="hide" data-a="hide" style="visibility:hidden">${S.peek!=null?t('Ocultar y volver','Verdecken und zurück'):S.k<S.order.length-1?t('Ocultar y pasar el móvil','Verdecken und weitergeben'):t('Ocultar y empezar','Verdecken und anfangen')}</button>`},
+
+turns(){return `<div class="c"><h1>${t('Ronda '+S.round,'Runde '+S.round)}</h1><div style="margin-top:8px">${t('Por turnos, cada uno dice una palabra relacionada.','Reihum sagt jeder ein passendes Wort.')}</div></div>
+<div class="first c">${t('Empieza','Es beginnt')}<div class="name">${esc(nameOf(S.order[0]))}</div></div>
+<section class="panel"><ol>${S.order.map((p,i)=>`<li><button data-a="peek" data-x="${p}" aria-label="${i+1}. ${esc(nameOf(p))}"><b>${i+1}</b>${face(p)}<span>${esc(nameOf(p))}</span></button></li>`).join('')}</ol></section>
+<div class="c" style="font-size:15px;margin-top:12px">${t('¿Has olvidado tu palabra? Toca tu nombre.','Wort vergessen? Tippe auf deinen Namen.')}</div>
+<button class="big" data-a="vote">${t('Votar','Abstimmen')}</button>
+<button class="big alt" data-a="again">${t('Otra vuelta de palabras','Noch eine Wortrunde')}</button>`},
+
+vote(){return `<div class="c"><h1>${t('¿Quién es?','Wer ist es?')}</h1><div style="margin-top:8px">${t('Señalad todos a la vez. Marcad a quien tenga más votos.','Zeigt alle gleichzeitig. Wählt die Person mit den meisten Stimmen.')}</div></div>
+<div class="vote">${S.alive.map(p=>`<button id="v${p}" data-a="pick" data-x="${p}" aria-pressed="${S.pick===p}">${face(p)}${esc(nameOf(p))}</button>`).join('')}</div>
+<button class="big" data-a="expel" ${S.pick==null?'disabled':''}>${S.pick==null?t('Elegid a alguien','Wählt jemanden aus'):t('Expulsar a '+esc(nameOf(S.pick)),esc(nameOf(S.pick))+' rauswerfen')}</button>
+<button class="big alt" data-a="again">${t('Empate: otra ronda','Gleichstand: noch eine Runde')}</button>`},
+
+show(){const p=S.pick,g=S.imps.includes(p),nm=esc(nameOf(p));
+return `<div class="show"><div class="line" id="line">${S.done?verdictLine():t('El grupo expulsa a…','Die Gruppe wirft raus …')}</div>
+<div class="stage ${S.done?'open':''}" id="card"><div class="in" id="in">${S.done?verdict():''}</div><span class="cur a"></span><span class="cur b"></span></div>
+<div id="after">${S.done?after():''}</div></div>`},
+
+end(){const w=S.win;return `<div class="c"><h1>${w=='group'?t('¡Gana el grupo!','Die Gruppe gewinnt!'):S.imps.length>1?t('¡Ganan los impostores!','Die Impostoren gewinnen!'):t('¡Gana el impostor!','Der Impostor gewinnt!')}</h1></div>
+<div class="stage open" style="height:${S.alt?320:230}px"><div class="in"><span>${t('La palabra era','Das Wort war')}</span><div class="word" style="margin-top:10px">${W(S.word)}</div>${S.alt?`<div style="margin-top:16px">${t('El impostor tenía','Der Impostor hatte')}</div><div class="word" style="font-size:25px;margin-top:6px">${W(S.alt)}</div>`:''}</div><span class="cur a"></span><span class="cur b"></span></div>
+<section class="panel"><h2 class="c" style="margin-bottom:12px">${S.imps.length>1?t('Impostores','Impostoren'):t('Impostor','Impostor')}</h2><div class="cast">${S.imps.map(p=>`<div>${face(p,true)}<br>${esc(nameOf(p))}</div>`).join('')}</div></section>
+<button class="big" data-a="start">${t('Otra partida','Noch ein Spiel')}</button>
+<button class="big alt" data-a="setup">${t('Cambiar jugadores','Spieler ändern')}</button>`}};
+
+const left=()=>{const i=S.alive.filter(p=>S.imps.includes(p)).length;return[i,S.alive.length-i]};
+const verdictLine=()=>S.imps.includes(S.pick)?t('¡Bien visto!','Gut erkannt!'):t('¡Qué error!','Was für ein Fehler!');
+const verdict=()=>{const g=S.imps.includes(S.pick);return `<div class="pop">${face(S.pick,g,!g)}<div class="word">${esc(nameOf(S.pick))}</div><div class="word" style="font-size:27px;margin-top:8px">${g?t('era impostor','war Impostor'):t('era inocente','war unschuldig')}</div></div>`};
+const after=()=>{const[i,o]=left(),g=S.imps.includes(S.pick);
+if(!i)return `<section class="panel c">${t('Última oportunidad: el impostor puede adivinar la palabra en voz alta.','Letzte Chance: Der Impostor darf das Wort laut erraten.')}</section><button class="big" data-a="win" data-x="group">${t('No la ha adivinado','Nicht erraten')}</button><button class="big alt" data-a="win" data-x="imp">${t('¡La ha adivinado!','Erraten!')}</button><button class="big alt" data-a="word" id="wb">${t('Ver la palabra para comprobar','Wort zum Prüfen anzeigen')}</button>`;
+if(i>=o)return `<section class="panel c">${t('Ya no quedan suficientes inocentes.','Es sind nicht mehr genug Unschuldige übrig.')}</section><button class="big" data-a="win" data-x="imp">${t('Ver el final','Zum Finale')}</button>`;
+return `<section class="panel c">${i>1?t(`Quedan ${i} impostores.`,`Es sind noch ${i} Impostoren im Spiel.`):t('Queda 1 impostor.','Es ist noch 1 Impostor im Spiel.')}</section><button class="big" data-a="again">${t('Siguiente ronda','Nächste Runde')}</button><button class="big alt" data-a="win" data-x="imp">${t('Rendirse y ver la solución','Aufgeben und auflösen')}</button>`};
+
+function drama(){const nm=esc(nameOf(S.pick)),L=h=>document.getElementById('line').innerHTML=h,card=document.getElementById('card'),inn=document.getElementById('in');
+roll(1);
+later(()=>{inn.innerHTML=`<div class="pop">${face(S.pick)}<div class="word">${nm}</div></div>`;card.classList.add('open');audio(T=>burst(T,.8,.5,5000))},1100);
+later(()=>{L(t(nm+' era…',nm+' war …'));card.classList.add('shake');roll(1.7)},2400);
+later(()=>{card.classList.remove('open','shake')},3200);
+later(()=>{S.done=true;S.alive=S.alive.filter(p=>p!==S.pick);inn.innerHTML=verdict();card.classList.add('open');L(verdictLine());sting(S.imps.includes(S.pick));try{navigator.vibrate?.([80,60,200])}catch{}},4300);
+later(()=>{document.getElementById('after').innerHTML=after()},5000)}
+
+function render(top=true){document.body.dataset.l=S.lang;document.documentElement.lang=S.lang=='de'?'de':'es';const f=document.activeElement?.id;app.innerHTML=views[S.v]();
+quit.hidden=S.v=='setup'||S.v=='mine';sure=0;quit.textContent=p2('Salir','Beenden');snd.textContent=S.sound?p2('Sonido: sí','Ton: an'):p2('Sonido: no','Ton: aus');
+if(top)scrollTo(0,0);else if(f)document.getElementById(f)?.focus({preventScroll:true})}
+const go=v=>{timers.forEach(clearTimeout);timers=[];S.v=v;render()};
+
+const act={
+lang(x){S.lang=x;err='';save();render(false)},
+mine(){err='';S.edit=null;S.draft=['',''];go('mine')},
+edit(x){err='';S.edit=+x;S.draft=[...S.mine[x]];render();document.getElementById('w0').focus()},
+del(x){S.mine.splice(+x,1);S.edit=null;S.draft=['',''];err='';if(!S.mine.length)S.cats=S.cats.filter(c=>c!='mias');save();render(false)},
+add(){const d=S.draft.map(x=>x.trim().replace(/\s+/g,' ')),lo=x=>x.toLocaleLowerCase();
+const miss=d.findIndex(x=>!x),dup=S.mine.some((w,i)=>i!==S.edit&&lo(w[0])==lo(d[0]));
+err=miss==0?t('Falta la palabra en español.','Das spanische Wort fehlt.'):miss==1?t('Falta la palabra en alemán.','Das deutsche Wort fehlt.'):dup?t('Esa palabra ya está en tu lista.','Dieses Wort steht schon in deiner Liste.'):'';
+if(!err){if(S.edit!=null)S.mine[S.edit]=d;else{S.mine.unshift(d);if(!S.cats.includes('mias'))S.cats.push('mias')}S.edit=null;S.draft=['','']}
+save();render(false);document.getElementById(miss==1?'w1':'w0').focus()},
+n(x){S.n=Math.min(20,Math.max(3,S.n+ +x));S.imp=Math.min(S.imp,maxImp());err='';save();render(false)},
+imp(x){S.imp=Math.min(maxImp(),Math.max(1,S.imp+ +x));save();render(false)},
+blind(){S.blind=!S.blind;save();render(false)},
+hint(){S.hint=!S.hint;save();render(false)},
+cat(x){S.cats=S.cats.includes(x)?S.cats.filter(c=>c!=x):[...S.cats,x];err='';save();render(false)},
+start(){const all=Array.from({length:S.n},(_,i)=>i),low=all.map(i=>nameOf(i).toLocaleLowerCase()),dup=all.find(i=>low.indexOf(low[i])!=i);
+err=dup!=null?t('Hay dos nombres iguales: '+esc(nameOf(dup)),'Zwei Namen sind gleich: '+esc(nameOf(dup))):!S.cats.length?t('Elegid al menos una categoría.','Wählt mindestens eine Kategorie.'):'';
+if(err){if(S.v!='setup')return go('setup');render(false);if(dup!=null){const e=document.getElementById('p'+dup);e.classList.add('bad');e.focus()}return}
+const pool=S.cats.flatMap(c=>words(c).map(w=>[...w,c]));
+let fresh=pool.filter(w=>!S.used.includes(w[0]));
+if(!fresh.length){const ks=pool.map(w=>w[0]);S.used=S.used.filter(u=>!ks.includes(u));fresh=pool}
+S.word=fresh[rnd(fresh.length)];S.used.push(S.word[0]);S.alt=S.blind?twin(S.word):null;
+S.imps=mix(all).slice(0,S.imp);S.alive=all;S.order=mix(all);S.k=0;S.round=0;S.peek=null;S.pick=null;S.done=false;save();go('deal')},
+reveal(){const c=document.getElementById('card');if(c.classList.contains('open')||Date.now()<lock)return;const p=S.peek??S.order[S.k],k=cat(S.word[2]),bad=S.imps.includes(p),w=bad&&S.alt?S.alt:S.word;
+document.getElementById('in').innerHTML=bad&&!S.alt?`<span class="word">${t('Eres impostor','Du bist Impostor')}</span><small>${S.hint?t('Categoría: '+k[0],'Kategorie: '+k[1]):t('Disimula','Lass dir nichts anmerken')}</small>`:`<span class="word">${W(w)}</span><small>${t('Esta es tu palabra','Das ist dein Wort')}</small>`;
+c.classList.add('open');later(()=>document.getElementById('hide').style.visibility='visible',700)},
+hide(){lock=Date.now()+500;if(S.peek!=null){S.peek=null;return go('turns')}if(++S.k<S.order.length)go('deal');else act.again()},
+again(){S.order=mix(S.alive);S.round++;S.pick=null;S.done=false;go('turns')},
+peek(x){S.peek=+x;go('deal')},
+vote(){S.pick=null;go('vote')},
+pick(x){S.pick=+x;render(false)},
+expel(){S.done=false;go('show');drama()},
+word(){document.getElementById('wb').innerHTML=W(S.word)},
+win(x){S.win=x;go('end')},
+setup(){err='';go('setup')}};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a](b.dataset.x)});
+app.addEventListener('submit',e=>{e.preventDefault();act.add()});
+app.addEventListener('input',e=>{if(e.target.dataset.d)S.draft[e.target.dataset.d]=e.target.value;if(e.target.dataset.i){S.names[e.target.dataset.i]=e.target.value;e.target.classList.remove('bad');save()}});
+app.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='w0'&&!S.draft[1]){e.preventDefault();document.getElementById('w1').focus()}
+if(e.key=='Enter'&&e.target.dataset.i){e.preventDefault();const n=document.getElementById('p'+(+e.target.dataset.i+1));n?n.focus():e.target.blur()}});
+quit.onclick=()=>{if(sure||S.v=='end')return act.setup();sure=1;quit.textContent=p2('¿Seguro?','Sicher?');setTimeout(()=>{if(sure){sure=0;quit.textContent=p2('Salir','Beenden')}},3000)};
+snd.onclick=()=>{S.sound=!S.sound;save();if(ac)S.sound?ac.resume():ac.suspend();snd.textContent=S.sound?p2('Sonido: sí','Ton: an'):p2('Sonido: no','Ton: aus')};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S}));
+const boot=d=>{if(d?.S?.v)S={...S,...d.S};if(S.v=='show'&&!S.done)S.v='vote';render()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
